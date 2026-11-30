@@ -15,11 +15,11 @@ export default function OrderDetails({ order, customers, comics, onStatusChange,
 
   return (
     <section aria-labelledby="order-details-heading">
-      <button type="button" onClick={onBack}>
+      <button type="button" className="orders-btn orders-btn--secondary" onClick={onBack}>
         ← Back to orders
       </button>
       <h2 id="order-details-heading">Order #{order.id}</h2>
-      <dl>
+      <dl className="orders-details">
         <dt>Customer</dt>
         <dd>{customer?.name ?? `Customer #${order.customerId}`}</dd>
         <dt>Date</dt>

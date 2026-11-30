@@ -39,10 +39,15 @@ export default function OrderForm({ customers, comics, onSubmit, onCancel }: Pro
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate aria-labelledby="order-form-heading">
+    <form
+      className="orders-form"
+      onSubmit={handleSubmit}
+      noValidate
+      aria-labelledby="order-form-heading"
+    >
       <h2 id="order-form-heading">New order</h2>
 
-      <div>
+      <div className="orders-field">
         <label htmlFor="order-customer">Customer</label>
         <select
           id="order-customer"
@@ -59,16 +64,19 @@ export default function OrderForm({ customers, comics, onSubmit, onCancel }: Pro
           ))}
         </select>
         {errors.customer && (
-          <p id="order-customer-error" role="alert">
+          <p id="order-customer-error" className="orders-error" role="alert">
             {errors.customer}
           </p>
         )}
       </div>
 
-      <fieldset aria-describedby={errors.comics ? 'order-comics-error' : undefined}>
+      <fieldset
+        className="orders-fieldset"
+        aria-describedby={errors.comics ? 'order-comics-error' : undefined}
+      >
         <legend>Comic books</legend>
         {comics.map((c) => (
-          <div key={c.id}>
+          <div key={c.id} className="orders-check">
             <input
               type="checkbox"
               id={`order-comic-${c.id}`}
@@ -81,20 +89,24 @@ export default function OrderForm({ customers, comics, onSubmit, onCancel }: Pro
           </div>
         ))}
         {errors.comics && (
-          <p id="order-comics-error" role="alert">
+          <p id="order-comics-error" className="orders-error" role="alert">
             {errors.comics}
           </p>
         )}
       </fieldset>
 
-      <p aria-live="polite">
+      <p className="orders-total" aria-live="polite">
         <strong>Total: {total.toFixed(2)} €</strong>
       </p>
 
-      <button type="submit">Create order</button>
-      <button type="button" onClick={onCancel}>
-        Cancel
-      </button>
+      <div className="orders-actions">
+        <button type="submit" className="orders-btn">
+          Create order
+        </button>
+        <button type="button" className="orders-btn orders-btn--secondary" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
     </form>
   );
 }

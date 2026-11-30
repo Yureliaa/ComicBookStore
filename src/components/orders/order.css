@@ -1,0 +1,211 @@
+.orders {
+  --orders-bg: #ffffff;
+  --orders-text: #1f2430;
+  --orders-muted: #5b6270;
+  --orders-border: #d5d9e0;
+  --orders-primary: #2f5bd7;
+  --orders-primary-hover: #2449ad;
+  --orders-error: #b3261e;
+
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+  color: var(--orders-text);
+}
+
+.orders .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.orders h2 {
+  margin: 0 0 1rem;
+}
+
+.orders-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+/* Buttons */
+.orders-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--orders-primary);
+  border-radius: 6px;
+  background: var(--orders-primary);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.orders-btn:hover {
+  background: var(--orders-primary-hover);
+}
+
+.orders-btn--secondary {
+  background: transparent;
+  color: var(--orders-primary);
+}
+
+.orders-btn--secondary:hover {
+  background: #eef2fd;
+}
+
+.orders-link-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--orders-primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.orders button:focus-visible,
+.orders select:focus-visible,
+.orders input:focus-visible {
+  outline: 3px solid #f5a623;
+  outline-offset: 2px;
+}
+
+/* Table (scrolls horizontally on small screens) */
+.orders-table-wrap {
+  overflow-x: auto;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--orders-bg);
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--orders-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.orders-table th {
+  background: #f3f5f9;
+}
+
+.orders-table tbody tr:hover {
+  background: #fafbfd;
+}
+
+/* Status select: colour + text, so colour is never the only cue */
+.orders-status {
+  padding: 0.25rem 0.5rem;
+  border: 2px solid var(--orders-border);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+}
+
+.orders-status--new {
+  border-color: #2f5bd7;
+  background: #eef2fd;
+}
+
+.orders-status--processing {
+  border-color: #b36b00;
+  background: #fff4e0;
+}
+
+.orders-status--completed {
+  border-color: #1e7a3c;
+  background: #e6f5ea;
+}
+
+.orders-status--cancelled {
+  border-color: #b3261e;
+  background: #fdeceb;
+}
+
+/* Details */
+.orders-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+  margin: 1rem 0;
+}
+
+.orders-details dt {
+  font-weight: 600;
+  color: var(--orders-muted);
+}
+
+.orders-details dd {
+  margin: 0;
+}
+
+/* Form */
+.orders-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 560px;
+}
+
+.orders-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.orders-field select {
+  padding: 0.5rem;
+  border: 1px solid var(--orders-border);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.orders-field select[aria-invalid='true'] {
+  border-color: var(--orders-error);
+}
+
+.orders-fieldset {
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 0.75rem;
+  border: 1px solid var(--orders-border);
+  border-radius: 6px;
+}
+
+.orders-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+}
+
+.orders-error {
+  margin: 0;
+  color: var(--orders-error);
+  font-size: 0.9rem;
+}
+
+.orders-total {
+  font-size: 1.2rem;
+}
+
+.orders-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .orders-details {
+    grid-template-columns: 1fr;
+  }
+
+  .orders-actions {
+    flex-direction: column;
+  }
+}

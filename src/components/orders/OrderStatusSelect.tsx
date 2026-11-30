@@ -17,6 +17,7 @@ export default function OrderStatusSelect({ orderId, value, onChange }: Props) {
       </label>
       <select
         id={selectId}
+        className={`orders-status orders-status--${value.toLowerCase()}`}
         value={value}
         onChange={(e) => onChange(orderId, e.target.value as OrderStatus)}
       >
