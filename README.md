@@ -34,3 +34,14 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+## Order management
+
+Lists orders, creates new orders for a customer with one or more comic books,
+calculates the total price automatically, shows order details and updates the order status
+(New, Processing, Completed, Cancelled).
+
+Code: `src/components/orders/`, `src/hooks/useOrders.ts`, `src/utils/orderTotal.ts`.
+
+Run tests: `npm test`
