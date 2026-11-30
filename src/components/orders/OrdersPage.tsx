@@ -6,6 +6,7 @@ import type { NewOrder, OrderComic, OrderCustomer } from '../../types/order';
 import OrderDetails from './OrderDetails';
 import OrderForm from './OrderForm';
 import OrderList from './OrderList';
+import './order.css';
 
 interface Props {
   customers: OrderCustomer[];
@@ -23,43 +24,42 @@ export default function OrdersPage({ customers, comics }: Props) {
     setView({ name: 'list' });
   };
 
+  const goToList = () => setView({ name: 'list' });
+
+  let content;
   if (view.name === 'new') {
-    return (
-      <OrderForm
+    content = (
+      <OrderForm customers={customers} comics={comics} onSubmit={handleCreate} onCancel={goToList} />
+    );
+  } else if (view.name === 'details' && orders.some((o) => o.id === view.orderId)) {
+    const order = orders.find((o) => o.id === view.orderId)!;
+    content = (
+      <OrderDetails
+        order={order}
         customers={customers}
         comics={comics}
-        onSubmit={handleCreate}
-        onCancel={() => setView({ name: 'list' })}
+        onStatusChange={updateStatus}
+        onBack={goToList}
       />
+    );
+  } else {
+    content = (
+      <>
+        <div className="orders-toolbar">
+          <h2 id="orders-heading">Orders</h2>
+          <button type="button" className="orders-btn" onClick={() => setView({ name: 'new' })}>
+            New order
+          </button>
+        </div>
+        <OrderList
+          orders={orders}
+          customers={customers}
+          onStatusChange={updateStatus}
+          onSelect={(orderId) => setView({ name: 'details', orderId })}
+        />
+      </>
     );
   }
 
-  if (view.name === 'details') {
-    const order = orders.find((o) => o.id === view.orderId);
-    if (order) {
-      return (
-        <OrderDetails
-          order={order}
-          customers={customers}
-          comics={comics}
-          onStatusChange={updateStatus}
-          onBack={() => setView({ name: 'list' })}
-        />
-      );
-    }
-  }
-
-  return (
-    <>
-      <button type="button" onClick={() => setView({ name: 'new' })}>
-        New order
-      </button>
-      <OrderList
-        orders={orders}
-        customers={customers}
-        onStatusChange={updateStatus}
-        onSelect={(orderId) => setView({ name: 'details', orderId })}
-      />
-    </>
-  );
+  return <div className="orders">{content}</div>;
 }

@@ -17,16 +17,17 @@ export default function OrderList({ orders, customers, onStatusChange, onSelect 
   const customerName = (id: number) =>
     customers.find((c) => c.id === id)?.name ?? `Customer #${id}`;
 
+  if (orders.length === 0) {
+    return <p>No orders yet.</p>;
+  }
+
   return (
     <section aria-labelledby="orders-heading">
-      <h2 id="orders-heading">Orders</h2>
-      {orders.length === 0 ? (
-        <p>No orders yet.</p>
-      ) : (
-        <table>
+      <div className="orders-table-wrap">
+        <table className="orders-table">
           <thead>
             <tr>
-              <th scope="col">ID</th>
+              <th scope="col">Order</th>
               <th scope="col">Customer</th>
               <th scope="col">Date</th>
               <th scope="col">Status</th>
@@ -37,7 +38,7 @@ export default function OrderList({ orders, customers, onStatusChange, onSelect 
             {orders.map((o) => (
               <tr key={o.id}>
                 <td>
-                  <button type="button" onClick={() => onSelect(o.id)}>
+                  <button type="button" className="orders-link-btn" onClick={() => onSelect(o.id)}>
                     #{o.id}
                   </button>
                 </td>
@@ -55,7 +56,7 @@ export default function OrderList({ orders, customers, onStatusChange, onSelect 
             ))}
           </tbody>
         </table>
-      )}
+      </div>
     </section>
   );
 }
