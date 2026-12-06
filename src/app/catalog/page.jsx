@@ -231,6 +231,13 @@ export default function CatalogPage() {
         />
       )}
 
+      <DeleteConfirmation
+        comic={deletingComic}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeletingComic(null)}
+      />
+
+
       {selectedComic && (
         <section>
           <h2>{selectedComic.title}</h2>
