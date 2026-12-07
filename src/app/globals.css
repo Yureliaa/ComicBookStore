@@ -42,6 +42,61 @@ a {
   text-decoration: none;
 }
 
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 100%;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  color: #fff;
+  background: #172554;
+}
+
+.site-brand {
+  flex-shrink: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.site-navigation {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-navigation a {
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.site-navigation a:hover,
+.site-navigation a:focus-visible,
+.site-brand:focus-visible {
+  outline: 2px solid #bfdbfe;
+  outline-offset: 2px;
+  background: rgb(255 255 255 / 12%);
+}
+
+@media (max-width: 520px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .site-navigation {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .site-navigation a {
+    padding: 0.5rem 0.65rem;
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   html {
     color-scheme: dark;
