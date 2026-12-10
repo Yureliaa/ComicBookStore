@@ -11,20 +11,22 @@ import CustomerList from "./CustomerList";
 import CustomerForm from "./CustomerForm";
 import ConfirmDialog from "./ConfirmDialog";
 import CustomerSearch from "./CustomerSearch";
+import CustomerDetails from "./CustomerDetails";
 
 function CustomersPage() {
   const [customers, setCustomers] = useState<Customer[]>(initialCustomers);
   const [showForm, setShowForm] = useState(false);
-  // Customer being edited, null when adding a new customer
+
   const [editingCustomer, setEditingCustomer] = useState<Customer | null>(null);
-  // Customer waiting for delete confirmation, null when no dialog is open
+
   const [deletingCustomer, setDeletingCustomer] = useState<Customer | null>(
     null,
   );
+
+  const [viewingCustomer, setViewingCustomer] = useState<Customer | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [membership, setMembership] = useState<MembershipFilter>("All");
 
-  // Derived from state on every render, so no separate state is needed
   const visibleCustomers = filterCustomers(customers, searchTerm, membership);
 
   function handleAdd(data: Omit<Customer, "id">) {
@@ -34,7 +36,6 @@ function CustomersPage() {
     closeForm();
   }
 
-  // Replaces the edited customer's data, keeps the same id
   function handleUpdate(data: Omit<Customer, "id">) {
     if (!editingCustomer) return;
     setCustomers((prev) =>
@@ -45,7 +46,6 @@ function CustomersPage() {
     closeForm();
   }
 
-  // Removes the customer after the user has confirmed
   function handleDeleteConfirmed() {
     if (!deletingCustomer) return;
     setCustomers((prev) => prev.filter((c) => c.id !== deletingCustomer.id));
@@ -53,6 +53,7 @@ function CustomersPage() {
   }
 
   function openEdit(customer: Customer) {
+    setViewingCustomer(null);
     setEditingCustomer(customer);
     setShowForm(true);
   }
@@ -60,6 +61,16 @@ function CustomersPage() {
   function closeForm() {
     setShowForm(false);
     setEditingCustomer(null);
+  }
+
+  if (viewingCustomer) {
+    return (
+      <CustomerDetails
+        customer={viewingCustomer}
+        onBack={() => setViewingCustomer(null)}
+        onEdit={openEdit}
+      />
+    );
   }
 
   return (
@@ -75,7 +86,6 @@ function CustomersPage() {
 
       {showForm ? (
         <CustomerForm
-          // key makes React create a fresh form when switching customers
           key={editingCustomer?.id ?? "new"}
           initialCustomer={editingCustomer ?? undefined}
           onSave={editingCustomer ? handleUpdate : handleAdd}
@@ -98,6 +108,7 @@ function CustomersPage() {
 
       <CustomerList
         customers={visibleCustomers}
+        onView={setViewingCustomer}
         onEdit={openEdit}
         onDelete={setDeletingCustomer}
       />
