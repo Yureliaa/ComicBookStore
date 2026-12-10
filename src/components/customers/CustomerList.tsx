@@ -13,37 +13,46 @@ function CustomerList({
   onEdit,
   onDelete,
 }: CustomerListProps) {
-  return (
-    <section aria-labelledby="customers-heading">
-      <h2 id="customers-heading">Customer Management</h2>
-      <p>
-        <strong>{customers.length}</strong> total customers
-      </p>
+  if (customers.length === 0) {
+    return <p>No customers found.</p>;
+  }
 
-      {customers.length === 0 ? (
-        <p>No customers found.</p>
-      ) : (
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Name</th>
-              <th scope="col">Email</th>
-              <th scope="col">Phone</th>
-              <th scope="col">Membership</th>
-              <th scope="col">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {customers.map((customer) => (
-              <tr key={customer.id}>
-                <td>{customer.name}</td>
-                <td>{customer.email}</td>
-                <td>{customer.phone}</td>
-                <td>{customer.membershipStatus}</td>
-                <td>
+  return (
+    <div className="customers-table-wrap">
+      <table className="customers-table">
+        <caption className="visually-hidden">List of customers</caption>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Phone</th>
+            <th scope="col">Membership</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {customers.map((customer) => (
+            <tr key={customer.id}>
+              <td>{customer.name}</td>
+              <td>{customer.email}</td>
+              <td>{customer.phone}</td>
+              <td>
+                <span
+                  className={
+                    customer.membershipStatus === "Member"
+                      ? "customers-badge customers-badge--member"
+                      : "customers-badge customers-badge--non-member"
+                  }
+                >
+                  {customer.membershipStatus}
+                </span>
+              </td>
+              <td>
+                <div className="customers-row-actions">
                   {/* aria-label tells screen readers which customer the button affects */}
                   <button
                     type="button"
+                    className="customers-btn customers-btn--secondary customers-btn--small"
                     onClick={() => onView?.(customer)}
                     aria-label={`View ${customer.name}`}
                   >
@@ -51,6 +60,7 @@ function CustomerList({
                   </button>
                   <button
                     type="button"
+                    className="customers-btn customers-btn--secondary customers-btn--small"
                     onClick={() => onEdit?.(customer)}
                     aria-label={`Edit ${customer.name}`}
                   >
@@ -58,18 +68,19 @@ function CustomerList({
                   </button>
                   <button
                     type="button"
+                    className="customers-btn customers-btn--danger customers-btn--small"
                     onClick={() => onDelete?.(customer)}
                     aria-label={`Delete ${customer.name}`}
                   >
                     Delete
                   </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </section>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

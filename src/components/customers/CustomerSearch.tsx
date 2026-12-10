@@ -26,7 +26,7 @@ function CustomerSearch({
   onMembershipChange,
 }: CustomerSearchProps) {
   return (
-    <div role="search">
+    <div role="search" className="customers-search">
       <label htmlFor="customer-search">Search customers</label>
       <input
         id="customer-search"
@@ -36,12 +36,16 @@ function CustomerSearch({
         onChange={(e) => onSearchChange(e.target.value)}
       />
 
-      {/* Group of filter buttons, aria-pressed tells which one is active */}
-      <div role="group" aria-label="Filter by membership">
+      <div
+        role="group"
+        aria-label="Filter by membership"
+        className="customers-filters"
+      >
         {filterOptions.map((option) => (
           <button
             key={option.value}
             type="button"
+            className="customers-btn customers-btn--secondary customers-btn--small"
             aria-pressed={membership === option.value}
             onClick={() => onMembershipChange(option.value)}
           >
@@ -50,8 +54,7 @@ function CustomerSearch({
         ))}
       </div>
 
-      {/* aria-live announces the result count to screen reader users */}
-      <p aria-live="polite">
+      <p aria-live="polite" className="customers-count">
         Showing {resultCount} of {totalCount} customers
       </p>
     </div>
