@@ -3,9 +3,14 @@
 import { useState } from "react";
 import type { Customer } from "../../types/customer";
 import { initialCustomers } from "../../data/customers";
+import {
+  filterCustomers,
+  type MembershipFilter,
+} from "../../utils/customerFilters";
 import CustomerList from "./CustomerList";
 import CustomerForm from "./CustomerForm";
 import ConfirmDialog from "./ConfirmDialog";
+import CustomerSearch from "./CustomerSearch";
 
 function CustomersPage() {
   const [customers, setCustomers] = useState<Customer[]>(initialCustomers);
@@ -16,6 +21,11 @@ function CustomersPage() {
   const [deletingCustomer, setDeletingCustomer] = useState<Customer | null>(
     null,
   );
+  const [searchTerm, setSearchTerm] = useState("");
+  const [membership, setMembership] = useState<MembershipFilter>("All");
+
+  // Derived from state on every render, so no separate state is needed
+  const visibleCustomers = filterCustomers(customers, searchTerm, membership);
 
   function handleAdd(data: Omit<Customer, "id">) {
     const nextId =
@@ -76,8 +86,18 @@ function CustomersPage() {
           Add customer
         </button>
       )}
+
+      <CustomerSearch
+        searchTerm={searchTerm}
+        membership={membership}
+        resultCount={visibleCustomers.length}
+        totalCount={customers.length}
+        onSearchChange={setSearchTerm}
+        onMembershipChange={setMembership}
+      />
+
       <CustomerList
-        customers={customers}
+        customers={visibleCustomers}
         onEdit={openEdit}
         onDelete={setDeletingCustomer}
       />
