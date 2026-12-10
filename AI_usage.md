@@ -19,6 +19,12 @@ All AI-generated code was reviewed, tested and adapted to the project by the tea
 
 ## Member 3 – Order Management (Veera)
 
-- Tools used:
-- What AI was used for:
-- What was done without AI or changed afterwards:
+**Tools used:** Claude (Anthropic)
+
+- **What AI was used for:**
+  - Suggesting the component structure for the order views, the `useOrders` hook and the total calculation.
+  - Helping to find and fix errors.
+
+- **What was done without AI or changed afterwards:**
+  - Ran all order features manually in the browser (create order, status change, details, validation, narrow window).
+  - Ran the unit tests with `npm test`.
