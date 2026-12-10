@@ -5,12 +5,17 @@ import type { Customer } from "../../types/customer";
 import { initialCustomers } from "../../data/customers";
 import CustomerList from "./CustomerList";
 import CustomerForm from "./CustomerForm";
+import ConfirmDialog from "./ConfirmDialog";
 
 function CustomersPage() {
   const [customers, setCustomers] = useState<Customer[]>(initialCustomers);
   const [showForm, setShowForm] = useState(false);
   // Customer being edited, null when adding a new customer
   const [editingCustomer, setEditingCustomer] = useState<Customer | null>(null);
+  // Customer waiting for delete confirmation, null when no dialog is open
+  const [deletingCustomer, setDeletingCustomer] = useState<Customer | null>(
+    null,
+  );
 
   function handleAdd(data: Omit<Customer, "id">) {
     const nextId =
@@ -30,6 +35,13 @@ function CustomersPage() {
     closeForm();
   }
 
+  // Removes the customer after the user has confirmed
+  function handleDeleteConfirmed() {
+    if (!deletingCustomer) return;
+    setCustomers((prev) => prev.filter((c) => c.id !== deletingCustomer.id));
+    setDeletingCustomer(null);
+  }
+
   function openEdit(customer: Customer) {
     setEditingCustomer(customer);
     setShowForm(true);
@@ -42,6 +54,15 @@ function CustomersPage() {
 
   return (
     <div>
+      {deletingCustomer && (
+        <ConfirmDialog
+          title="Delete customer?"
+          message={`Are you sure you want to remove ${deletingCustomer.name}?`}
+          onConfirm={handleDeleteConfirmed}
+          onCancel={() => setDeletingCustomer(null)}
+        />
+      )}
+
       {showForm ? (
         <CustomerForm
           // key makes React create a fresh form when switching customers
@@ -55,7 +76,11 @@ function CustomersPage() {
           Add customer
         </button>
       )}
-      <CustomerList customers={customers} onEdit={openEdit} />
+      <CustomerList
+        customers={customers}
+        onEdit={openEdit}
+        onDelete={setDeletingCustomer}
+      />
     </div>
   );
 }
