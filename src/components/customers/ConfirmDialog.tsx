@@ -20,10 +20,8 @@ function ConfirmDialog({
   const cancelRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    // Focus Cancel first so that a destructive action is not triggered by accident
     cancelRef.current?.focus();
 
-    // Escape key closes the dialog
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") onCancel();
     }
@@ -32,20 +30,34 @@ function ConfirmDialog({
   }, [onCancel]);
 
   return (
-    <div
-      role="alertdialog"
-      aria-modal="true"
-      aria-labelledby="confirm-title"
-      aria-describedby="confirm-message"
-    >
-      <h2 id="confirm-title">{title}</h2>
-      <p id="confirm-message">{message}</p>
-      <button type="button" ref={cancelRef} onClick={onCancel}>
-        Cancel
-      </button>
-      <button type="button" onClick={onConfirm}>
-        {confirmLabel}
-      </button>
+    <div className="customers-overlay">
+      <div
+        className="customers-dialog"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="confirm-title"
+        aria-describedby="confirm-message"
+      >
+        <h2 id="confirm-title">{title}</h2>
+        <p id="confirm-message">{message}</p>
+        <div className="customers-actions">
+          <button
+            type="button"
+            ref={cancelRef}
+            className="customers-btn customers-btn--secondary"
+            onClick={onCancel}
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            className="customers-btn customers-btn--danger"
+            onClick={onConfirm}
+          >
+            {confirmLabel}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

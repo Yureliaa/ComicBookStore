@@ -12,6 +12,7 @@ import CustomerForm from "./CustomerForm";
 import ConfirmDialog from "./ConfirmDialog";
 import CustomerSearch from "./CustomerSearch";
 import CustomerDetails from "./CustomerDetails";
+import "./customers.css";
 
 function CustomersPage() {
   const [customers, setCustomers] = useState<Customer[]>(initialCustomers);
@@ -65,16 +66,18 @@ function CustomersPage() {
 
   if (viewingCustomer) {
     return (
-      <CustomerDetails
-        customer={viewingCustomer}
-        onBack={() => setViewingCustomer(null)}
-        onEdit={openEdit}
-      />
+      <div className="customers">
+        <CustomerDetails
+          customer={viewingCustomer}
+          onBack={() => setViewingCustomer(null)}
+          onEdit={openEdit}
+        />
+      </div>
     );
   }
 
   return (
-    <div>
+    <div className="customers">
       {deletingCustomer && (
         <ConfirmDialog
           title="Delete customer?"
@@ -84,17 +87,26 @@ function CustomersPage() {
         />
       )}
 
-      {showForm ? (
+      <div className="customers-toolbar">
+        <h2>Customer Management</h2>
+        {!showForm && (
+          <button
+            type="button"
+            className="customers-btn"
+            onClick={() => setShowForm(true)}
+          >
+            Add customer
+          </button>
+        )}
+      </div>
+
+      {showForm && (
         <CustomerForm
           key={editingCustomer?.id ?? "new"}
           initialCustomer={editingCustomer ?? undefined}
           onSave={editingCustomer ? handleUpdate : handleAdd}
           onCancel={closeForm}
         />
-      ) : (
-        <button type="button" onClick={() => setShowForm(true)}>
-          Add customer
-        </button>
       )}
 
       <CustomerSearch

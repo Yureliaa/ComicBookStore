@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import type { Customer } from "../../types/customer";
 
@@ -66,10 +68,10 @@ function CustomerForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate>
+    <form onSubmit={handleSubmit} noValidate className="customers-form">
       <h2>{initialCustomer ? "Edit customer" : "Add customer"}</h2>
 
-      <div>
+      <div className="customers-field">
         <label htmlFor="name">Name</label>
         <input
           id="name"
@@ -80,13 +82,13 @@ function CustomerForm({
           aria-describedby={errors.name ? "name-error" : undefined}
         />
         {errors.name && (
-          <p id="name-error" role="alert">
+          <p id="name-error" role="alert" className="customers-error">
             {errors.name}
           </p>
         )}
       </div>
 
-      <div>
+      <div className="customers-field">
         <label htmlFor="email">Email</label>
         <input
           id="email"
@@ -98,13 +100,13 @@ function CustomerForm({
           aria-describedby={errors.email ? "email-error" : undefined}
         />
         {errors.email && (
-          <p id="email-error" role="alert">
+          <p id="email-error" role="alert" className="customers-error">
             {errors.email}
           </p>
         )}
       </div>
 
-      <div>
+      <div className="customers-field">
         <label htmlFor="phone">Phone</label>
         <input
           id="phone"
@@ -116,13 +118,13 @@ function CustomerForm({
           aria-describedby={errors.phone ? "phone-error" : undefined}
         />
         {errors.phone && (
-          <p id="phone-error" role="alert">
+          <p id="phone-error" role="alert" className="customers-error">
             {errors.phone}
           </p>
         )}
       </div>
 
-      <div>
+      <div className="customers-field">
         <label htmlFor="membershipStatus">Membership</label>
         <select
           id="membershipStatus"
@@ -135,10 +137,18 @@ function CustomerForm({
         </select>
       </div>
 
-      <button type="submit">Save</button>
-      <button type="button" onClick={onCancel}>
-        Cancel
-      </button>
+      <div className="customers-actions">
+        <button type="submit" className="customers-btn">
+          Save
+        </button>
+        <button
+          type="button"
+          className="customers-btn customers-btn--secondary"
+          onClick={onCancel}
+        >
+          Cancel
+        </button>
+      </div>
     </form>
   );
 }

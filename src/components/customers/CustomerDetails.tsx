@@ -22,8 +22,7 @@ function CustomerDetails({ customer, onBack, onEdit }: CustomerDetailsProps) {
         {customer.name}
       </h2>
 
-      {/* Description list pairs each label with its value */}
-      <dl>
+      <dl className="customers-details">
         <dt>Customer ID</dt>
         <dd>{customer.id}</dd>
 
@@ -38,15 +37,35 @@ function CustomerDetails({ customer, onBack, onEdit }: CustomerDetailsProps) {
         </dd>
 
         <dt>Membership</dt>
-        <dd>{customer.membershipStatus}</dd>
+        <dd>
+          <span
+            className={
+              customer.membershipStatus === "Member"
+                ? "customers-badge customers-badge--member"
+                : "customers-badge customers-badge--non-member"
+            }
+          >
+            {customer.membershipStatus}
+          </span>
+        </dd>
       </dl>
 
-      <button type="button" onClick={onBack}>
-        Back to customer list
-      </button>
-      <button type="button" onClick={() => onEdit(customer)}>
-        Edit customer
-      </button>
+      <div className="customers-actions">
+        <button
+          type="button"
+          className="customers-btn customers-btn--secondary"
+          onClick={onBack}
+        >
+          Back to customer list
+        </button>
+        <button
+          type="button"
+          className="customers-btn"
+          onClick={() => onEdit(customer)}
+        >
+          Edit customer
+        </button>
+      </div>
     </section>
   );
 }
