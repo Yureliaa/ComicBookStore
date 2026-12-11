@@ -179,6 +179,21 @@ export default function ComicForm({
           />
         </div>
 
+        <div>
+          <label>Kunto</label>
+          <select
+            name="condition"
+            value={formData.condition}
+            onChange={handleChange}
+          >
+            <option value="Uusi">Uusi</option>
+            <option value="Hyvä">Hyvä</option>
+            <option value="Tyydyttävä">Tyydyttävä</option>
+            <option value="Heikko">Heikko</option>
+          </select>
+        </div>
+
+
         <button type="submit">
           {initialData ? "Tallenna muutokset" : "Lisää sarjakuva"}
         </button>

@@ -1,22 +1,203 @@
+
 [
-    {
-      "id": 1,
-      "title": "Batman: Year One",
-      "author": "Frank Miller",
-      "publisher": "DC Comics",
-      "year": 1987,
-      "genre": "Superhero",
-      "price": 19.99,
-      "stock": 10
-    },
-    {
-      "id": 2,
-      "title": "Watchmen",
-      "author": "Alan Moore",
-      "publisher": "DC Comics",
-      "year": 1986,
-      "genre": "Superhero",
-      "price": 24.99,
-      "stock": 5
-    }
-  ]
+  {
+    "id": 1,
+    "title": "Batman: Year One",
+    "author": "Frank Miller",
+    "publisher": "DC Comics",
+    "year": 1987,
+    "genre": "Supersankari",
+    "price": 19.90,
+    "condition": "Hyvä"
+  },
+  {
+    "id": 2,
+    "title": "Watchmen",
+    "author": "Alan Moore",
+    "publisher": "DC Comics",
+    "year": 1986,
+    "genre": "Supersankari",
+    "price": 24.90,
+    "condition": "Uusi"
+  },
+  {
+    "id": 3,
+    "title": "The Killing Joke",
+    "author": "Alan Moore",
+    "publisher": "DC Comics",
+    "year": 1988,
+    "genre": "Rikos",
+    "price": 17.50,
+    "condition": "Hyvä"
+  },
+  {
+    "id": 4,
+    "title": "The Dark Knight Returns",
+    "author": "Frank Miller",
+    "publisher": "DC Comics",
+    "year": 1986,
+    "genre": "Supersankari",
+    "price": 22.90,
+    "condition": "Tyydyttävä"
+  },
+  {
+    "id": 5,
+    "title": "V for Vendetta",
+    "author": "Alan Moore",
+    "publisher": "DC Comics",
+    "year": 1988,
+    "genre": "Dystopia",
+    "price": 21.90,
+    "condition": "Hyvä"
+  },
+  {
+    "id": 6,
+    "title": "Maus",
+    "author": "Art Spiegelman",
+    "publisher": "Pantheon Books",
+    "year": 1986,
+    "genre": "Historia",
+    "price": 18.90,
+    "condition": "Uusi"
+  },
+  {
+    "id": 7,
+    "title": "Persepolis",
+    "author": "Marjane Satrapi",
+    "publisher": "L'Association",
+    "year": 2000,
+    "genre": "Elämäkerta",
+    "price": 16.90,
+    "condition": "Hyvä"
+  },
+  {
+    "id": 8,
+    "title": "Saga Volume 1",
+    "author": "Brian K. Vaughan",
+    "publisher": "Image Comics",
+    "year": 2012,
+    "genre": "Scifi",
+    "price": 14.90,
+    "condition": "Uusi"
+  },
+  {
+    "id": 9,
+    "title": "The Walking Dead Volume 1",
+    "author": "Robert Kirkman",
+    "publisher": "Image Comics",
+    "year": 2004,
+    "genre": "Kauhu",
+    "price": 15.90,
+    "condition": "Tyydyttävä"
+  },
+  {
+    "id": 10,
+    "title": "Spawn Origins Volume 1",
+    "author": "Todd McFarlane",
+    "publisher": "Image Comics",
+    "year": 1992,
+    "genre": "Supersankari",
+    "price": 13.90,
+    "condition": "Hyvä"
+  },
+  {
+    "id": 11,
+    "title": "Spider-Man: Blue",
+    "author": "Jeph Loeb",
+    "publisher": "Marvel Comics",
+    "year": 2002,
+    "genre": "Supersankari",
+    "price": 20.90,
+    "condition": "Uusi"
+  },
+  {
+    "id": 12,
+    "title": "Daredevil: Born Again",
+    "author": "Frank Miller",
+    "publisher": "Marvel Comics",
+    "year": 1986,
+    "genre": "Supersankari",
+    "price": 18.50,
+    "condition": "Tyydyttävä"
+  },
+  {
+    "id": 13,
+    "title": "Civil War",
+    "author": "Mark Millar",
+    "publisher": "Marvel Comics",
+    "year": 2006,
+    "genre": "Supersankari",
+    "price": 23.90,
+    "condition": "Hyvä"
+  },
+  {
+    "id": 14,
+    "title": "Watchmen: International Edition",
+    "author": "Alan Moore",
+    "publisher": "DC Comics",
+    "year": 1987,
+    "genre": "Supersankari",
+    "price": 26.90,
+    "condition": "Heikko"
+  },
+  {
+    "id": 15,
+    "title": "Hellboy: Seed of Destruction",
+    "author": "Mike Mignola",
+    "publisher": "Dark Horse Comics",
+    "year": 1994,
+    "genre": "Fantasia",
+    "price": 17.90,
+    "condition": "Hyvä"
+  },
+  {
+    "id": 16,
+    "title": "The Sandman: Preludes & Nocturnes",
+    "author": "Neil Gaiman",
+    "publisher": "DC Comics",
+    "year": 1989,
+    "genre": "Fantasia",
+    "price": 19.90,
+    "condition": "Uusi"
+  },
+  {
+    "id": 17,
+    "title": "Akira Volume 1",
+    "author": "Katsuhiro Otomo",
+    "publisher": "Kodansha",
+    "year": 1984,
+    "genre": "Manga",
+    "price": 25.90,
+    "condition": "Hyvä"
+  },
+  {
+    "id": 18,
+    "title": "Dragon Ball Volume 1",
+    "author": "Akira Toriyama",
+    "publisher": "Shueisha",
+    "year": 1985,
+    "genre": "Manga",
+    "price": 11.90,
+    "condition": "Uusi"
+  },
+  {
+    "id": 19,
+    "title": "One Piece Volume 1",
+    "author": "Eiichiro Oda",
+    "publisher": "Shueisha",
+    "year": 1997,
+    "genre": "Manga",
+    "price": 12.90,
+    "condition": "Tyydyttävä"
+  },
+  {
+    "id": 20,
+    "title": "Asterix the Gaul",
+    "author": "René Goscinny",
+    "publisher": "Dargaud",
+    "year": 1961,
+    "genre": "Seikkailu",
+    "price": 14.90,
+    "condition": "Heikko"
+  }
+]

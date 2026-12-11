@@ -143,17 +143,6 @@ export default function CatalogPage() {
           ))}
         </select>
 
-        <label> Varasto: </label>
-
-        <select
-          value={stockFilter}
-          onChange={(e) => setStockFilter(e.target.value)}
-        >
-          <option value="">Kaikki</option>
-          <option value="available">Varastossa</option>
-          <option value="outOfStock">Loppuunmyyty</option>
-        </select>
-
         <button onClick={clearFilters}>
           Tyhjennä suodattimet
         </button>
@@ -181,7 +170,7 @@ export default function CatalogPage() {
             <th>Kustantaja</th>
             <th>Genre</th>
             <th>Hinta</th>
-            <th>Varasto</th>
+            <th>Kunto</th>
             <th>Toiminnot</th>
           </tr>
         </thead>
@@ -195,7 +184,7 @@ export default function CatalogPage() {
                 <td>{comic.publisher}</td>
                 <td>{comic.genre}</td>
                 <td>{comic.price} €</td>
-                <td>{comic.stock}</td>
+                <td>{comic.condition}</td>
 
                 <td>
                   <button onClick={() => setSelectedComic(comic)}>
@@ -246,7 +235,7 @@ export default function CatalogPage() {
           <p>Julkaisuvuosi: {selectedComic.year}</p>
           <p>Genre: {selectedComic.genre}</p>
           <p>Hinta: {selectedComic.price} €</p>
-          <p>Varasto: {selectedComic.stock}</p>
+          <p>Kunto: {selectedComic.condition}</p>
 
           <button onClick={() => setSelectedComic(null)}>
             Sulje
