@@ -3,6 +3,8 @@
 import { useState } from "react";
 import type { Customer } from "../../types/customer";
 import { initialCustomers } from "../../data/customers";
+import comics from "../../data/comics.json";
+import { initialOrders } from "../../data/initialOrders";
 import {
   filterCustomers,
   type MembershipFilter,
@@ -12,6 +14,7 @@ import CustomerForm from "./CustomerForm";
 import ConfirmDialog from "./ConfirmDialog";
 import CustomerSearch from "./CustomerSearch";
 import CustomerDetails from "./CustomerDetails";
+import SummaryCards from "../SummaryCards";
 import "./customers.css";
 
 function CustomersPage() {
@@ -66,18 +69,23 @@ function CustomersPage() {
 
   if (viewingCustomer) {
     return (
-      <div className="customers">
-        <CustomerDetails
-          customer={viewingCustomer}
-          onBack={() => setViewingCustomer(null)}
-          onEdit={openEdit}
-        />
-      </div>
+      <>
+        <SummaryCards comics={comics} customerCount={customers.length} orderCount={initialOrders.length} />
+        <div className="customers">
+          <CustomerDetails
+            customer={viewingCustomer}
+            onBack={() => setViewingCustomer(null)}
+            onEdit={openEdit}
+          />
+        </div>
+      </>
     );
   }
 
   return (
-    <div className="customers">
+    <>
+      <SummaryCards comics={comics} customerCount={customers.length} orderCount={initialOrders.length} />
+      <div className="customers">
       {deletingCustomer && (
         <ConfirmDialog
           title="Delete customer?"
@@ -124,7 +132,8 @@ function CustomersPage() {
         onEdit={openEdit}
         onDelete={setDeletingCustomer}
       />
-    </div>
+      </div>
+    </>
   );
 }
 

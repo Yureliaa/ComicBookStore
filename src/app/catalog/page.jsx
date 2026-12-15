@@ -5,6 +5,9 @@ import { useState } from "react";
 import comicsData from "@/data/comics.json";
 import ComicForm from "@/components/catalog/ComicForm";
 import DeleteConfirmation from "@/components/catalog/DeleteConfirmation";
+import SummaryCards from "@/components/SummaryCards";
+import { initialCustomers } from "@/data/customers";
+import { initialOrders } from "@/data/initialOrders";
 
 export default function CatalogPage() {
   const [comics, setComics] = useState(comicsData);
@@ -101,6 +104,11 @@ export default function CatalogPage() {
 
   return (
     <main>
+      <SummaryCards
+        comics={comics}
+        customerCount={initialCustomers.length}
+        orderCount={initialOrders.length}
+      />
       <h1>Katalogin hallinta</h1>
 
       <h2>Sarjakuvat ({filteredComics.length})</h2>
