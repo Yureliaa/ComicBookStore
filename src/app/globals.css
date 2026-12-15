@@ -80,6 +80,75 @@ a {
   background: rgb(255 255 255 / 12%);
 }
 
+.summary-section {
+  width: min(100% - 2rem, 1200px);
+  margin: 2rem auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #dbe4f0;
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, #f8fbff, #eef4ff);
+  color: #172554;
+}
+
+.summary-heading-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.summary-eyebrow {
+  margin-bottom: 0.35rem;
+  color: #52658a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.summary-heading-row h1 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.summary-caption {
+  max-width: 24rem;
+  color: #52658a;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+.summary-card {
+  min-width: 0;
+  padding: 1.125rem;
+  border: 1px solid #e0e8f4;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: 0 5px 16px rgb(23 37 84 / 5%);
+}
+
+.summary-card h2 {
+  margin-bottom: 0.6rem;
+  color: #52658a;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.summary-card p {
+  color: #172554;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 750;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 520px) {
   .site-header {
     align-items: flex-start;
@@ -94,6 +163,27 @@ a {
 
   .site-navigation a {
     padding: 0.5rem 0.65rem;
+  }
+
+  .summary-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .summary-card {
+    padding: 0.9rem;
+  }
+}
+
+@media (min-width: 521px) and (max-width: 800px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

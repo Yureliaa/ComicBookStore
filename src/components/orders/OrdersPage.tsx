@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useOrders } from '../../hooks/useOrders';
 import type { NewOrder, OrderComic, OrderCustomer } from '../../types/order';
+import SummaryCards from '../SummaryCards';
 import OrderDetails from './OrderDetails';
 import OrderForm from './OrderForm';
 import OrderList from './OrderList';
@@ -61,5 +62,10 @@ export default function OrdersPage({ customers, comics }: Props) {
     );
   }
 
-  return <div className="orders">{content}</div>;
+  return (
+    <>
+      <SummaryCards comics={comics} customerCount={customers.length} orderCount={orders.length} />
+      <div className="orders">{content}</div>
+    </>
+  );
 }
