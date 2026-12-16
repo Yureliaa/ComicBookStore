@@ -109,27 +109,27 @@ export default function CatalogPage() {
         customerCount={initialCustomers.length}
         orderCount={initialOrders.length}
       />
-      <h1>Katalogin hallinta</h1>
+      <h1>Catalog management</h1>
 
-      <h2>Sarjakuvat ({filteredComics.length})</h2>
+      <h2>Comics ({filteredComics.length})</h2>
 
       <div>
         <input
           type="text"
-          placeholder="Hae nimellä, kirjoittajalla tai kustantajalla..."
+          placeholder="Search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
       </div>
 
       <div>
-        <label>Kustantaja: </label>
+        <label>Publisher: </label>
 
         <select
           value={publisherFilter}
           onChange={(e) => setPublisherFilter(e.target.value)}
         >
-          <option value="">Kaikki kustantajat</option>
+          <option value="">All publishers</option>
           {publishers.map((publisher) => (
             <option key={publisher} value={publisher}>
               {publisher}
@@ -143,7 +143,7 @@ export default function CatalogPage() {
           value={genreFilter}
           onChange={(e) => setGenreFilter(e.target.value)}
         >
-          <option value="">Kaikki genret</option>
+          <option value="">All genres</option>
           {genres.map((genre) => (
             <option key={genre} value={genre}>
               {genre}
@@ -152,14 +152,14 @@ export default function CatalogPage() {
         </select>
 
         <button onClick={clearFilters}>
-          Tyhjennä suodattimet
+          Clear Filters
         </button>
 
         <button onClick={() => {
           setEditingComic(null);
           setShowForm(true);
         }}>
-          Lisää uusi sarjakuva
+          Add New Comic
         </button>
       </div>
 
@@ -173,13 +173,13 @@ export default function CatalogPage() {
       <table>
         <thead>
           <tr>
-            <th>Nimi</th>
-            <th>Kirjoittaja</th>
-            <th>Kustantaja</th>
+            <th>Name</th>
+            <th>Author</th>
+            <th>Publisher</th>
             <th>Genre</th>
-            <th>Hinta</th>
-            <th>Kunto</th>
-            <th>Toiminnot</th>
+            <th>Price</th>
+            <th>Condition</th>
+            <th>Actions</th>
           </tr>
         </thead>
 
@@ -196,15 +196,15 @@ export default function CatalogPage() {
 
                 <td>
                   <button onClick={() => setSelectedComic(comic)}>
-                    Näytä
+                    Select
                   </button>
 
                   <button onClick={() => setEditingComic(comic)}>
-                    Muokkaa
+                    Edit
                   </button>
 
                   <button onClick={() => setDeletingComic(comic)}>
-                    Poista
+                    Delete
                   </button>
                 </td>
               </tr>
@@ -238,12 +238,12 @@ export default function CatalogPage() {
       {selectedComic && (
         <section>
           <h2>{selectedComic.title}</h2>
-          <p>Kirjoittaja: {selectedComic.author}</p>
-          <p>Kustantaja: {selectedComic.publisher}</p>
-          <p>Julkaisuvuosi: {selectedComic.year}</p>
+          <p>Author: {selectedComic.author}</p>
+          <p>Publisher: {selectedComic.publisher}</p>
+          <p>Released: {selectedComic.year}</p>
           <p>Genre: {selectedComic.genre}</p>
-          <p>Hinta: {selectedComic.price} €</p>
-          <p>Kunto: {selectedComic.condition}</p>
+          <p>Price: {selectedComic.price} €</p>
+          <p>Condition: {selectedComic.condition}</p>
 
           <button onClick={() => setSelectedComic(null)}>
             Sulje

@@ -44,7 +44,7 @@ export default function ComicForm({
       !formData.author.trim() ||
       !formData.publisher.trim()
     ) {
-      alert("Täytä kaikki pakolliset kentät.");
+      alert("Fill required fields.");
       return;
     }
 
@@ -53,16 +53,7 @@ export default function ComicForm({
     const year = Number(formData.year);
 
     if (formData.price === "" || !Number.isFinite(price) || price < 0) {
-      alert("Anna kelvollinen hinta.");
-      return;
-    }
-
-    if (
-      formData.stock === "" ||
-      !Number.isInteger(stock) ||
-      stock < 0
-    ) {
-      alert("Anna kelvollinen varastosaldo.");
+      alert("Add a valid price.");
       return;
     }
 
@@ -72,7 +63,7 @@ export default function ComicForm({
       year < 1 ||
       year > new Date().getFullYear()
     ) {
-      alert("Anna kelvollinen julkaisuvuosi.");
+      alert("Add a valid release year.");
       return;
     }
 
@@ -99,12 +90,12 @@ export default function ComicForm({
   return (
     <section>
       <h2>
-        {initialData ? "Muokkaa sarjakuvaa" : "Lisää uusi sarjakuva"}
+        {initialData ? "Edit comic" : "Add new comic"}
       </h2>
 
       <form onSubmit={handleSubmit}>
         <div>
-          <label>Nimi *</label>
+          <label>Name *</label>
           <input
             name="title"
             value={formData.title}
@@ -114,7 +105,7 @@ export default function ComicForm({
         </div>
 
         <div>
-          <label>Kirjoittaja *</label>
+          <label>Author *</label>
           <input
             name="author"
             value={formData.author}
@@ -124,7 +115,7 @@ export default function ComicForm({
         </div>
 
         <div>
-          <label>Kustantaja *</label>
+          <label>Publisher *</label>
           <input
             name="publisher"
             value={formData.publisher}
@@ -134,7 +125,7 @@ export default function ComicForm({
         </div>
 
         <div>
-          <label>Julkaisuvuosi *</label>
+          <label>Year *</label>
           <input
             type="number"
             name="year"
@@ -154,7 +145,7 @@ export default function ComicForm({
         </div>
 
         <div>
-          <label>Hinta (€) *</label>
+          <label>Price (€) *</label>
           <input
             type="number"
             name="price"
@@ -167,35 +158,22 @@ export default function ComicForm({
         </div>
 
         <div>
-          <label>Varastosaldo *</label>
-          <input
-            type="number"
-            name="stock"
-            min="0"
-            step="1"
-            value={formData.stock}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <div>
-          <label>Kunto</label>
+          <label>Condition</label>
           <select
             name="condition"
             value={formData.condition}
             onChange={handleChange}
           >
-            <option value="Uusi">Uusi</option>
-            <option value="Hyvä">Hyvä</option>
-            <option value="Tyydyttävä">Tyydyttävä</option>
-            <option value="Heikko">Heikko</option>
+            <option value="New">New</option>
+            <option value="Good">Good</option>
+            <option value="Fair">Fair</option>
+            <option value="Poor">Poor</option>
           </select>
         </div>
 
 
         <button type="submit">
-          {initialData ? "Tallenna muutokset" : "Lisää sarjakuva"}
+          {initialData ? "Save Changes" : "Add Comic"}
         </button>
 
         <button type="button" onClick={onCancel}>

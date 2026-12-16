@@ -1,4 +1,3 @@
-
 [
   {
     "id": 1,
@@ -6,9 +5,9 @@
     "author": "Frank Miller",
     "publisher": "DC Comics",
     "year": 1987,
-    "genre": "Supersankari",
+    "genre": "Superhero",
     "price": 19.90,
-    "condition": "Hyvä"
+    "condition": "Good"
   },
   {
     "id": 2,
@@ -16,9 +15,9 @@
     "author": "Alan Moore",
     "publisher": "DC Comics",
     "year": 1986,
-    "genre": "Supersankari",
+    "genre": "Superhero",
     "price": 24.90,
-    "condition": "Uusi"
+    "condition": "New"
   },
   {
     "id": 3,
@@ -26,9 +25,9 @@
     "author": "Alan Moore",
     "publisher": "DC Comics",
     "year": 1988,
-    "genre": "Rikos",
+    "genre": "Crime",
     "price": 17.50,
-    "condition": "Hyvä"
+    "condition": "Good"
   },
   {
     "id": 4,
@@ -36,9 +35,9 @@
     "author": "Frank Miller",
     "publisher": "DC Comics",
     "year": 1986,
-    "genre": "Supersankari",
+    "genre": "Superhero",
     "price": 22.90,
-    "condition": "Tyydyttävä"
+    "condition": "Fair"
   },
   {
     "id": 5,
@@ -48,7 +47,7 @@
     "year": 1988,
     "genre": "Dystopia",
     "price": 21.90,
-    "condition": "Hyvä"
+    "condition": "Good"
   },
   {
     "id": 6,
@@ -56,9 +55,9 @@
     "author": "Art Spiegelman",
     "publisher": "Pantheon Books",
     "year": 1986,
-    "genre": "Historia",
+    "genre": "History",
     "price": 18.90,
-    "condition": "Uusi"
+    "condition": "New"
   },
   {
     "id": 7,
@@ -66,9 +65,9 @@
     "author": "Marjane Satrapi",
     "publisher": "L'Association",
     "year": 2000,
-    "genre": "Elämäkerta",
+    "genre": "Biography",
     "price": 16.90,
-    "condition": "Hyvä"
+    "condition": "Good"
   },
   {
     "id": 8,
@@ -76,9 +75,9 @@
     "author": "Brian K. Vaughan",
     "publisher": "Image Comics",
     "year": 2012,
-    "genre": "Scifi",
+    "genre": "Science Fiction",
     "price": 14.90,
-    "condition": "Uusi"
+    "condition": "New"
   },
   {
     "id": 9,
@@ -86,9 +85,9 @@
     "author": "Robert Kirkman",
     "publisher": "Image Comics",
     "year": 2004,
-    "genre": "Kauhu",
+    "genre": "Horror",
     "price": 15.90,
-    "condition": "Tyydyttävä"
+    "condition": "Fair"
   },
   {
     "id": 10,
@@ -96,9 +95,9 @@
     "author": "Todd McFarlane",
     "publisher": "Image Comics",
     "year": 1992,
-    "genre": "Supersankari",
+    "genre": "Superhero",
     "price": 13.90,
-    "condition": "Hyvä"
+    "condition": "Good"
   },
   {
     "id": 11,
@@ -106,9 +105,9 @@
     "author": "Jeph Loeb",
     "publisher": "Marvel Comics",
     "year": 2002,
-    "genre": "Supersankari",
+    "genre": "Superhero",
     "price": 20.90,
-    "condition": "Uusi"
+    "condition": "New"
   },
   {
     "id": 12,
@@ -116,9 +115,9 @@
     "author": "Frank Miller",
     "publisher": "Marvel Comics",
     "year": 1986,
-    "genre": "Supersankari",
+    "genre": "Superhero",
     "price": 18.50,
-    "condition": "Tyydyttävä"
+    "condition": "Fair"
   },
   {
     "id": 13,
@@ -126,9 +125,9 @@
     "author": "Mark Millar",
     "publisher": "Marvel Comics",
     "year": 2006,
-    "genre": "Supersankari",
+    "genre": "Superhero",
     "price": 23.90,
-    "condition": "Hyvä"
+    "condition": "Good"
   },
   {
     "id": 14,
@@ -136,9 +135,9 @@
     "author": "Alan Moore",
     "publisher": "DC Comics",
     "year": 1987,
-    "genre": "Supersankari",
+    "genre": "Superhero",
     "price": 26.90,
-    "condition": "Heikko"
+    "condition": "Poor"
   },
   {
     "id": 15,
@@ -146,9 +145,9 @@
     "author": "Mike Mignola",
     "publisher": "Dark Horse Comics",
     "year": 1994,
-    "genre": "Fantasia",
+    "genre": "Fantasy",
     "price": 17.90,
-    "condition": "Hyvä"
+    "condition": "Good"
   },
   {
     "id": 16,
@@ -156,9 +155,9 @@
     "author": "Neil Gaiman",
     "publisher": "DC Comics",
     "year": 1989,
-    "genre": "Fantasia",
+    "genre": "Fantasy",
     "price": 19.90,
-    "condition": "Uusi"
+    "condition": "New"
   },
   {
     "id": 17,
@@ -168,7 +167,7 @@
     "year": 1984,
     "genre": "Manga",
     "price": 25.90,
-    "condition": "Hyvä"
+    "condition": "Good"
   },
   {
     "id": 18,
@@ -178,7 +177,7 @@
     "year": 1985,
     "genre": "Manga",
     "price": 11.90,
-    "condition": "Uusi"
+    "condition": "New"
   },
   {
     "id": 19,
@@ -188,7 +187,7 @@
     "year": 1997,
     "genre": "Manga",
     "price": 12.90,
-    "condition": "Tyydyttävä"
+    "condition": "Fair"
   },
   {
     "id": 20,
@@ -196,8 +195,8 @@
     "author": "René Goscinny",
     "publisher": "Dargaud",
     "year": 1961,
-    "genre": "Seikkailu",
+    "genre": "Adventure",
     "price": 14.90,
-    "condition": "Heikko"
+    "condition": "Poor"
   }
 ]
