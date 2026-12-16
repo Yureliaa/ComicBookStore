@@ -10,21 +10,19 @@ export default function DeleteConfirmation({
 
   return (
     <section>
-      <h2>Vahvista poistaminen</h2>
+      <h2>Confirm Deletion</h2>
 
       <p>
-        Haluatko varmasti poistaa sarjakuvan:
+        Do you really want to delete:
         <strong> {comic.title}</strong>?
       </p>
 
-      <p>Tätä toimintoa ei voi peruuttaa.</p>
-
       <button onClick={onConfirm}>
-        Kyllä, poista
+        Delete
       </button>
 
       <button onClick={onCancel}>
-        Peruuta
+        Cancel
       </button>
     </section>
   );
