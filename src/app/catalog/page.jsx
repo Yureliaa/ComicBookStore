@@ -2,6 +2,8 @@
 "use client";
 
 import { useState } from "react";
+import "./catalog.css";
+
 import comicsData from "@/data/comics.json";
 import ComicForm from "@/components/catalog/ComicForm";
 import DeleteConfirmation from "@/components/catalog/DeleteConfirmation";
@@ -22,11 +24,13 @@ export default function CatalogPage() {
   const [deletingComic, setDeletingComic] = useState(null);
 
   const publishers = [
-    ...new Set(comics.map((comic) => comic.publisher))
+    ...new Set(comics.map((comic) => comic.publisher)),
   ];
 
   const genres = [
-    ...new Set(comics.map((comic) => comic.genre).filter(Boolean))
+    ...new Set(
+      comics.map((comic) => comic.genre).filter(Boolean)
+    ),
   ];
 
   const addComic = (newComic) => {
@@ -52,7 +56,9 @@ export default function CatalogPage() {
     if (!deletingComic) return;
 
     setComics((previous) =>
-      previous.filter((comic) => comic.id !== deletingComic.id)
+      previous.filter(
+        (comic) => comic.id !== deletingComic.id
+      )
     );
 
     if (selectedComic?.id === deletingComic.id) {
@@ -82,16 +88,11 @@ export default function CatalogPage() {
       genreFilter === "" ||
       comic.genre === genreFilter;
 
-    const stockMatch =
-      stockFilter === "" ||
-      (stockFilter === "available" && comic.stock > 0) ||
-      (stockFilter === "outOfStock" && comic.stock === 0);
 
     return (
       searchMatch &&
       publisherMatch &&
-      genreMatch &&
-      stockMatch
+      genreMatch
     );
   });
 
@@ -99,37 +100,60 @@ export default function CatalogPage() {
     setSearch("");
     setPublisherFilter("");
     setGenreFilter("");
-    setStockFilter("");
   };
 
   return (
-    <main>
+    <main className="catalog">
       <SummaryCards
         comics={comics}
         customerCount={initialCustomers.length}
         orderCount={initialOrders.length}
       />
+
       <h1>Catalog management</h1>
 
-      <h2>Comics ({filteredComics.length})</h2>
+      <div className="catalog-toolbar">
+        <h2>Comics ({filteredComics.length})</h2>
 
-      <div>
+        <button
+          className="catalog-btn"
+          onClick={() => {
+            setEditingComic(null);
+            setShowForm(true);
+          }}
+        >
+          Add New Comic
+        </button>
+      </div>
+
+      <div className="catalog-search">
+        <label htmlFor="comic-search">
+          Search comics
+        </label>
+
         <input
+          id="comic-search"
           type="text"
-          placeholder="Search"
+          placeholder="Search by name, author or publisher"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
       </div>
 
-      <div>
-        <label>Publisher: </label>
+      <div className="catalog-filters">
+        <label htmlFor="publisher-filter">
+          Publisher:
+        </label>
 
         <select
+          id="publisher-filter"
           value={publisherFilter}
-          onChange={(e) => setPublisherFilter(e.target.value)}
+          onChange={(e) =>
+            setPublisherFilter(e.target.value)
+          }
         >
           <option value="">All publishers</option>
+
           {publishers.map((publisher) => (
             <option key={publisher} value={publisher}>
               {publisher}
@@ -137,13 +161,17 @@ export default function CatalogPage() {
           ))}
         </select>
 
-        <label> Genre: </label>
+        <label htmlFor="genre-filter">
+          Genre:
+        </label>
 
         <select
+          id="genre-filter"
           value={genreFilter}
           onChange={(e) => setGenreFilter(e.target.value)}
         >
           <option value="">All genres</option>
+
           {genres.map((genre) => (
             <option key={genre} value={genre}>
               {genre}
@@ -151,15 +179,11 @@ export default function CatalogPage() {
           ))}
         </select>
 
-        <button onClick={clearFilters}>
+        <button
+          className="catalog-btn catalog-btn--secondary"
+          onClick={clearFilters}
+        >
           Clear Filters
-        </button>
-
-        <button onClick={() => {
-          setEditingComic(null);
-          setShowForm(true);
-        }}>
-          Add New Comic
         </button>
       </div>
 
@@ -170,54 +194,69 @@ export default function CatalogPage() {
         />
       )}
 
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Author</th>
-            <th>Publisher</th>
-            <th>Genre</th>
-            <th>Price</th>
-            <th>Condition</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
+      <div className="catalog-table-wrap">
+        <table className="catalog-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Publisher</th>
+              <th>Genre</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
 
-        <tbody>
-          {filteredComics.length > 0 ? (
-            filteredComics.map((comic) => (
-              <tr key={comic.id}>
-                <td>{comic.title}</td>
-                <td>{comic.author}</td>
-                <td>{comic.publisher}</td>
-                <td>{comic.genre}</td>
-                <td>{comic.price} €</td>
-                <td>{comic.condition}</td>
+          <tbody>
+            {filteredComics.length > 0 ? (
+              filteredComics.map((comic) => (
+                <tr key={comic.id}>
+                  <td>{comic.title}</td>
+                  <td>{comic.publisher}</td>
+                  <td>{comic.genre || "—"}</td>
+                  <td>{comic.price} €</td>
 
-                <td>
-                  <button onClick={() => setSelectedComic(comic)}>
-                    Select
-                  </button>
+                  <td>
+                    <div className="catalog-row-actions">
+                      <button
+                        className="catalog-btn catalog-btn--secondary catalog-btn--small"
+                        onClick={() =>
+                          setSelectedComic(comic)
+                        }
+                      >
+                        Select
+                      </button>
 
-                  <button onClick={() => setEditingComic(comic)}>
-                    Edit
-                  </button>
+                      <button
+                        className="catalog-btn catalog-btn--small"
+                        onClick={() =>
+                          setEditingComic(comic)
+                        }
+                      >
+                        Edit
+                      </button>
 
-                  <button onClick={() => setDeletingComic(comic)}>
-                    Delete
-                  </button>
+                      <button
+                        className="catalog-btn catalog-btn--danger catalog-btn--small"
+                        onClick={() =>
+                          setDeletingComic(comic)
+                        }
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="7">
+                  No comics matching your search.
                 </td>
               </tr>
-            ))
-          ) : (
-            <tr>
-              <td colSpan="7">
-                Ei hakuehtoja vastaavia sarjakuvia.
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
+            )}
+          </tbody>
+        </table>
+      </div>
 
       {editingComic && (
         <ComicForm
@@ -234,19 +273,38 @@ export default function CatalogPage() {
         onCancel={() => setDeletingComic(null)}
       />
 
-
       {selectedComic && (
-        <section>
+        <section className="catalog-details-section">
           <h2>{selectedComic.title}</h2>
-          <p>Author: {selectedComic.author}</p>
-          <p>Publisher: {selectedComic.publisher}</p>
-          <p>Released: {selectedComic.year}</p>
-          <p>Genre: {selectedComic.genre}</p>
-          <p>Price: {selectedComic.price} €</p>
-          <p>Condition: {selectedComic.condition}</p>
 
-          <button onClick={() => setSelectedComic(null)}>
-            Sulje
+          <dl className="catalog-details">
+            <dt>Author</dt>
+            <dd>{selectedComic.author}</dd>
+
+            <dt>Publisher</dt>
+            <dd>{selectedComic.publisher}</dd>
+
+            <dt>Released</dt>
+            <dd>{selectedComic.year}</dd>
+
+            <dt>Genre</dt>
+            <dd>{selectedComic.genre || "—"}</dd>
+
+            <dt>Price</dt>
+            <dd>{selectedComic.price} €</dd>
+
+            <dt>Stock</dt>
+            <dd>{selectedComic.stock}</dd>
+
+            <dt>Condition</dt>
+            <dd>{selectedComic.condition || "—"}</dd>
+          </dl>
+
+          <button
+            className="catalog-btn catalog-btn--secondary"
+            onClick={() => setSelectedComic(null)}
+          >
+            Close
           </button>
         </section>
       )}

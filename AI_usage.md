@@ -6,9 +6,12 @@ All AI-generated code was reviewed, tested and adapted to the project by the tea
 
 ## Member 1 – Comic Book Catalogue ([Ville])
 
-- Tools used:
-- What AI was used for:
-- What was done without AI or changed afterwards:
+- **Tools used:** ChatGPT
+- **What AI was used for:**
+  - Designing and planning the catalog page. 
+  - Debugging and styling.
+- **What was done without AI or changed afterwards:**
+  - What comic information is displayed in the table and in the comic view.
 
 ## Member 2 – Customer Management ([Suvi])
 
