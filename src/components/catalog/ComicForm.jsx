@@ -11,6 +11,7 @@ const emptyForm = {
   genre: "",
   price: "",
   stock: "",
+  condition: "Good",
 };
 
 export default function ComicForm({
@@ -52,7 +53,11 @@ export default function ComicForm({
     const stock = Number(formData.stock);
     const year = Number(formData.year);
 
-    if (formData.price === "" || !Number.isFinite(price) || price < 0) {
+    if (
+      formData.price === "" ||
+      !Number.isFinite(price) ||
+      price < 0
+    ) {
       alert("Add a valid price.");
       return;
     }
@@ -67,8 +72,20 @@ export default function ComicForm({
       return;
     }
 
+    if (
+      formData.stock === "" ||
+      !Number.isInteger(stock) ||
+      stock < 0
+    ) {
+      alert("Add a valid stock quantity.");
+      return;
+    }
+
     const comicData = {
       ...formData,
+      title: formData.title.trim(),
+      author: formData.author.trim(),
+      publisher: formData.publisher.trim(),
       year,
       price,
       stock,
@@ -88,15 +105,16 @@ export default function ComicForm({
   };
 
   return (
-    <section>
+    <section className="catalog-form-section">
       <h2>
         {initialData ? "Edit comic" : "Add new comic"}
       </h2>
 
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label>Name *</label>
+      <form className="catalog-form" onSubmit={handleSubmit}>
+        <div className="catalog-field">
+          <label htmlFor="comic-title">Name *</label>
           <input
+            id="comic-title"
             name="title"
             value={formData.title}
             onChange={handleChange}
@@ -104,9 +122,10 @@ export default function ComicForm({
           />
         </div>
 
-        <div>
-          <label>Author *</label>
+        <div className="catalog-field">
+          <label htmlFor="comic-author">Author *</label>
           <input
+            id="comic-author"
             name="author"
             value={formData.author}
             onChange={handleChange}
@@ -114,9 +133,10 @@ export default function ComicForm({
           />
         </div>
 
-        <div>
-          <label>Publisher *</label>
+        <div className="catalog-field">
+          <label htmlFor="comic-publisher">Publisher *</label>
           <input
+            id="comic-publisher"
             name="publisher"
             value={formData.publisher}
             onChange={handleChange}
@@ -124,9 +144,10 @@ export default function ComicForm({
           />
         </div>
 
-        <div>
-          <label>Year *</label>
+        <div className="catalog-field">
+          <label htmlFor="comic-year">Year *</label>
           <input
+            id="comic-year"
             type="number"
             name="year"
             value={formData.year}
@@ -135,18 +156,20 @@ export default function ComicForm({
           />
         </div>
 
-        <div>
-          <label>Genre</label>
+        <div className="catalog-field">
+          <label htmlFor="comic-genre">Genre</label>
           <input
+            id="comic-genre"
             name="genre"
             value={formData.genre}
             onChange={handleChange}
           />
         </div>
 
-        <div>
-          <label>Price (€) *</label>
+        <div className="catalog-field">
+          <label htmlFor="comic-price">Price (€) *</label>
           <input
+            id="comic-price"
             type="number"
             name="price"
             min="0"
@@ -157,9 +180,24 @@ export default function ComicForm({
           />
         </div>
 
-        <div>
-          <label>Condition</label>
+        <div className="catalog-field">
+          <label htmlFor="comic-stock">Stock quantity *</label>
+          <input
+            id="comic-stock"
+            type="number"
+            name="stock"
+            min="0"
+            step="1"
+            value={formData.stock}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div className="catalog-field">
+          <label htmlFor="comic-condition">Condition</label>
           <select
+            id="comic-condition"
             name="condition"
             value={formData.condition}
             onChange={handleChange}
@@ -171,14 +209,19 @@ export default function ComicForm({
           </select>
         </div>
 
+        <div className="catalog-actions">
+          <button className="catalog-btn" type="submit">
+            {initialData ? "Save Changes" : "Add Comic"}
+          </button>
 
-        <button type="submit">
-          {initialData ? "Save Changes" : "Add Comic"}
-        </button>
-
-        <button type="button" onClick={onCancel}>
-          Peruuta
-        </button>
+          <button
+            className="catalog-btn catalog-btn--secondary"
+            type="button"
+            onClick={onCancel}
+          >
+            Cancel
+          </button>
+        </div>
       </form>
     </section>
   );
